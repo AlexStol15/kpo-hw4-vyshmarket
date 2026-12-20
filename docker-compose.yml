@@ -1,0 +1,97 @@
+services:
+  gateway:
+    build:
+      context: .
+      dockerfile: Gateway/Dockerfile
+    ports:
+      - "8080:8080"
+    environment:
+      OrdersUrl: http://orders:8080
+      PaymentsUrl: http://payments:8080
+    depends_on:
+      orders:
+        condition: service_started
+      payments:
+        condition: service_started
+    restart: unless-stopped
+
+  orders:
+    build:
+      context: .
+      dockerfile: Orders/Dockerfile
+    environment:
+      ConnectionStrings__Database: Host=orders-db;Database=orders;Username=market;Password=market;Timeout=5;Command Timeout=15
+      RabbitMQ__Uri: amqp://market:market@rabbitmq:5672/
+    depends_on:
+      orders-db:
+        condition: service_healthy
+      rabbitmq:
+        condition: service_healthy
+    restart: unless-stopped
+
+  payments:
+    build:
+      context: .
+      dockerfile: Payments/Dockerfile
+    environment:
+      ConnectionStrings__Database: Host=payments-db;Database=payments;Username=market;Password=market;Timeout=5;Command Timeout=15
+      RabbitMQ__Uri: amqp://market:market@rabbitmq:5672/
+    depends_on:
+      payments-db:
+        condition: service_healthy
+      rabbitmq:
+        condition: service_healthy
+    restart: unless-stopped
+
+  orders-db:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_DB: orders
+      POSTGRES_USER: market
+      POSTGRES_PASSWORD: market
+    volumes:
+      - orders-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U market -d orders"]
+      interval: 3s
+      timeout: 3s
+      retries: 30
+    restart: unless-stopped
+
+  payments-db:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_DB: payments
+      POSTGRES_USER: market
+      POSTGRES_PASSWORD: market
+    volumes:
+      - payments-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U market -d payments"]
+      interval: 3s
+      timeout: 3s
+      retries: 30
+    restart: unless-stopped
+
+  rabbitmq:
+    image: rabbitmq:4-management
+    hostname: rabbitmq
+    environment:
+      RABBITMQ_DEFAULT_USER: market
+      RABBITMQ_DEFAULT_PASS: market
+    ports:
+      - "127.0.0.1:15672:15672"
+    volumes:
+      - rabbitmq-data:/var/lib/rabbitmq
+    healthcheck:
+      test: ["CMD", "rabbitmq-diagnostics", "-q", "ping"]
+      interval: 5s
+      timeout: 5s
+      retries: 30
+    restart: unless-stopped
+
+volumes:
+  orders-data:
+  payments-data:
+  rabbitmq-data:
+

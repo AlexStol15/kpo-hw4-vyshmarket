@@ -1,0 +1,30 @@
+Microsoft Visual Studio Solution File, Format Version 12.00
+VisualStudioVersion = 17.0.31903.59
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Gateway", "Gateway\Gateway.csproj", "{122BF92B-229D-4348-AB54-59C5CD83BA7D}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Orders", "Orders\Orders.csproj", "{4C1AAFA3-87F6-4348-B821-C6E05D44634D}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Payments", "Payments\Payments.csproj", "{0D70A6B3-D9A5-42FA-BB95-2D601209E5A1}"
+EndProject
+Global
+    GlobalSection(SolutionConfigurationPlatforms) = preSolution
+        Debug|Any CPU = Debug|Any CPU
+        Release|Any CPU = Release|Any CPU
+    EndGlobalSection
+    GlobalSection(ProjectConfigurationPlatforms) = postSolution
+        {122BF92B-229D-4348-AB54-59C5CD83BA7D}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+        {122BF92B-229D-4348-AB54-59C5CD83BA7D}.Debug|Any CPU.Build.0 = Debug|Any CPU
+        {122BF92B-229D-4348-AB54-59C5CD83BA7D}.Release|Any CPU.ActiveCfg = Release|Any CPU
+        {122BF92B-229D-4348-AB54-59C5CD83BA7D}.Release|Any CPU.Build.0 = Release|Any CPU
+        {4C1AAFA3-87F6-4348-B821-C6E05D44634D}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+        {4C1AAFA3-87F6-4348-B821-C6E05D44634D}.Debug|Any CPU.Build.0 = Debug|Any CPU
+        {4C1AAFA3-87F6-4348-B821-C6E05D44634D}.Release|Any CPU.ActiveCfg = Release|Any CPU
+        {4C1AAFA3-87F6-4348-B821-C6E05D44634D}.Release|Any CPU.Build.0 = Release|Any CPU
+        {0D70A6B3-D9A5-42FA-BB95-2D601209E5A1}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+        {0D70A6B3-D9A5-42FA-BB95-2D601209E5A1}.Debug|Any CPU.Build.0 = Debug|Any CPU
+        {0D70A6B3-D9A5-42FA-BB95-2D601209E5A1}.Release|Any CPU.ActiveCfg = Release|Any CPU
+        {0D70A6B3-D9A5-42FA-BB95-2D601209E5A1}.Release|Any CPU.Build.0 = Release|Any CPU
+    EndGlobalSection
+EndGlobal
+
